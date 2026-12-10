@@ -72,9 +72,9 @@ body.auto #go,body.auto #bar,body.auto #hint{opacity:0;pointer-events:none}
 </head>
 <body>
 <div id="stage" aria-label="סיבוב 360 מעלות סביב המתחם. גללו הצידה כדי לסובב." role="img">
-  <img src="poster.jpg" alt="">
-  <video id="vc" poster="poster.jpg" muted playsinline preload="auto" class="on"></video>
-  <video id="vp" poster="poster_p.jpg" muted playsinline preload="auto"></video>
+  <img src="poster.jpg?v=2" alt="">
+  <video id="vc" poster="poster.jpg?v=2" muted playsinline preload="auto" class="on"></video>
+  <video id="vp" poster="poster_p.jpg?v=2" muted playsinline preload="auto"></video>
   <div id="shade"></div>
 </div>
 
@@ -125,8 +125,8 @@ body.auto #go,body.auto #bar,body.auto #hint{opacity:0;pointer-events:none}
     };
     return V;
   }
-  const C = mk($('vc'), (phone ? 'campus_m.mp4?v=3' : 'campus.mp4?v=2'), 27.375);
-  const P = mk($('vp'), (phone ? 'orbit_m.mp4?v=3' : 'orbit.mp4?v=2'), 14.7);
+  const C = mk($('vc'), (phone ? 'campus_m.mp4?v=4' : 'campus.mp4?v=3'), 27.375);
+  const P = mk($('vp'), (phone ? 'orbit_m.mp4?v=4' : 'orbit.mp4?v=3'), 14.7);
   const loopC = () => C.D * LOOP_FRAC;
 
   const onReady = () => { if (C.el.readyState >= 1) load.classList.add('off'); };
