@@ -11,50 +11,59 @@
   --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0b1220;color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #stage.drag{cursor:grabbing}
+body.auto #stage{cursor:default}
 #stage video,#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-#stage video{opacity:0;transition:opacity .5s}
+#stage video{opacity:0;transition:opacity .7s ease-in-out}
 #stage video.on{opacity:1}
 #shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(8,14,26,.55),rgba(8,14,26,0) 24%,rgba(8,14,26,0) 66%,rgba(8,14,26,.72))}
 
 .card{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));max-width:min(420px,calc(100vw - 36px));
-  background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .4s}
 .card .kick{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:0 0 4px}
 .card h1{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin:0 0 6px;line-height:1.2}
 .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
 .card .facts{display:flex;gap:18px;margin-top:12px}
 .card .facts b{display:block;font-size:20px;color:var(--ink)}
 .card .facts span{font-size:12px;color:var(--muted)}
-.back{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;
-  background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:9px 16px;backdrop-filter:blur(8px)}
-.back:hover{background:rgba(255,255,255,.18)}
+.card[hidden]{display:none}
 
-#hint{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;
-  background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;backdrop-filter:blur(10px);
+#go{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);border:0;border-radius:999px;padding:14px 28px;
+  font-weight:700;font-size:17px;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 28px rgba(232,176,74,.35);transition:transform .15s,opacity .4s,background .2s;white-space:nowrap}
+#go:hover{background:#f2c065}
+#go:active{transform:translateX(-50%) scale(.97)}
+#go.ghost{background:rgba(255,255,255,.12);color:var(--ink);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px);font-size:15px;padding:11px 22px}
+#go.ghost:hover{background:rgba(255,255,255,.2)}
+body.auto #go,body.auto #bar,body.auto #hint{opacity:0;pointer-events:none}
+
+#hint{position:fixed;left:50%;bottom:calc(152px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;backdrop-filter:blur(10px);
   transition:opacity .6s;white-space:nowrap}
 #hint.off{opacity:0;pointer-events:none}
 #hint .arr{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
 
 #bar{position:fixed;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));
-  height:44px;display:flex;align-items:center;gap:14px;direction:ltr}
+  height:44px;display:flex;align-items:center;gap:14px;direction:ltr;transition:opacity .4s}
 #track{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18);cursor:pointer;touch-action:none}
 #track::before{content:"";position:absolute;inset:-18px 0}
 #fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent)}
 #knob{position:absolute;top:50%;width:18px;height:18px;margin-left:-9px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 #deg{min-width:52px;text-align:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 10px;backdrop-filter:blur(8px)}
-#auto{border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:15px;cursor:pointer;backdrop-filter:blur(8px)}
+#auto{border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:15px;backdrop-filter:blur(8px)}
 #auto:hover{background:rgba(255,255,255,.2)}
 #auto[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 #load{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .5s}
 #load.off{opacity:0}
 #load span{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;backdrop-filter:blur(10px)}
-@media (max-width:640px){.card{padding:12px 14px}.card p{display:none}.card .facts{margin-top:8px}.back{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}#hint{bottom:calc(140px + env(safe-area-inset-bottom));font-size:14px}}
-/* portrait phones: show the wide picture as a tall band (less cropped), blurred copy behind, soft fades top and bottom */
+@media (max-width:640px){.card{padding:12px 14px}.card p{display:none}.card .facts{margin-top:8px}#go{font-size:16px;padding:13px 22px}#hint{font-size:13px}}
+/* portrait phones: the wide picture as a tall band (less cropped), blurred copy behind, soft fades top and bottom */
 @media (orientation:portrait){
   #stage img{filter:blur(22px) brightness(.5) saturate(1.1);transform:scale(1.25)}
-  #stage video{opacity:1;top:50%;bottom:auto;height:min(100%,calc(100vw * 9 / 16 * 1.75));transform:translateY(-50%);
+  #stage video{top:50%;bottom:auto;height:min(100%,calc(100vw * 9 / 16 * 1.75));transform:translateY(-50%);
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%)}
   #shade{background:linear-gradient(to bottom,rgba(8,14,26,.35),rgba(8,14,26,0) 20%,rgba(8,14,26,0) 75%,rgba(8,14,26,.5))}
 }
@@ -62,13 +71,20 @@ html,body{margin:0;height:100%;background:#0b1220;color:var(--ink);font-family:v
 </style>
 </head>
 <body>
-<div id="stage" aria-label="סיבוב 360 מעלות סביב מגרשי הפאדל. גללו הצידה כדי לסובב." role="img">
+<div id="stage" aria-label="סיבוב 360 מעלות סביב המתחם. גללו הצידה כדי לסובב." role="img">
   <img src="poster.jpg" alt="">
-  <video id="v" poster="poster.jpg" muted playsinline preload="auto"></video>
+  <video id="vc" poster="poster.jpg" muted playsinline preload="auto" class="on"></video>
+  <video id="vp" poster="poster_p.jpg" muted playsinline preload="auto"></video>
   <div id="shade"></div>
 </div>
 
-<div class="card">
+<div class="card" id="cardC">
+  <p class="kick">מול היהלום · נתניה</p>
+  <h1>המתחם במבט 360°</h1>
+  <p>מגדל המשרדים, הקניון, ועל גג החניון העליון – שבעה מגרשי פאדל.</p>
+  <div class="facts"><div><b>7</b><span>מגרשי פאדל</span></div><div><b>360°</b><span>סיבוב מלא</span></div></div>
+</div>
+<div class="card" id="cardP" hidden>
   <p class="kick">מול היהלום · גג החניון</p>
   <h1>מגרשי פאדל על הגג</h1>
   <p>שבעה מגרשים בשני מתחמים על גג החניון העליון (‎+16.50), עם מעבר נסיעה ביניהם.</p>
@@ -76,6 +92,7 @@ html,body{margin:0;height:100%;background:#0b1220;color:var(--ink);font-family:v
 </div>
 
 <div id="hint"><span class="arr">⟵</span> גללו הצידה או גררו כדי לסובב</div>
+<button id="go">כניסה לסיור במגרשי הפאדל ↓</button>
 <div id="load"><span>טוען…</span></div>
 
 <div id="bar">
@@ -86,39 +103,58 @@ html,body{margin:0;height:100%;background:#0b1220;color:var(--ink);font-family:v
 
 <script>
 (() => {
-  const v = document.getElementById('v'), stage = document.getElementById('stage');
-  const track = document.getElementById('track'), fill = document.getElementById('fill'), knob = document.getElementById('knob');
-  const degEl = document.getElementById('deg'), hint = document.getElementById('hint'), load = document.getElementById('load'), autoBtn = document.getElementById('auto');
-  let D = 14.7;                 // seconds for one full turn (read from the video)
-  let pos = 0, target = 0;      // unbounded position in seconds; wraps for display / seeking
-  let vel = 0, lastInput = 0, auto = false, dragging = false, ready = false;
-  const SEC_PER_PX = () => D / Math.max(900, innerWidth * 1.6);   // a full turn ≈ 1.6 screen widths of scrolling
-  const wrap = t => ((t % D) + D) % D;
+  // campus.mp4 = 360 around the complex (first LOOP_FRAC of the clip, loops) + descent (rest); its last frame = orbit.mp4 frame 0
+  const LOOP_FRAC = 573 / 657;      // frame where the 360 closes (measured on the final video)
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), track = $('track'), fill = $('fill'), knob = $('knob'), degEl = $('deg');
+  const hint = $('hint'), load = $('load'), autoBtn = $('auto'), go = $('go');
+  const phone = Math.min(screen.width, screen.height) < 700 || innerWidth < 700;
 
-  v.addEventListener('loadedmetadata', () => { D = v.duration || D; });
-  const markReady = () => { if (!ready && v.readyState >= 1) { ready = true; D = v.duration || D; v.classList.add('on'); load.classList.add('off'); } };
-  v.addEventListener('loadedmetadata', markReady); v.addEventListener('loadeddata', markReady); v.addEventListener('canplay', markReady); markReady();
-  v.src = (Math.min(screen.width, screen.height) < 700 || innerWidth < 700) ? 'orbit_m.mp4?v=2' : 'orbit.mp4?v=2';
-  v.pause(); v.load();
-  // phones may not fetch a video before a touch: prime it on the first interaction
-  let primed = false;
-  const prime = () => { if (primed) return; primed = true; const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); };
-  addEventListener('pointerdown', prime, { capture: true }); addEventListener('touchstart', prime, { capture: true, passive: true });
+  function mk(el, src, dur) {
+    const V = { el, D: dur, seeking: false, seekAt: 0 };
+    el.addEventListener('loadedmetadata', () => { V.D = el.duration || V.D; });
+    el.addEventListener('seeked', () => { V.seeking = false; });
+    el.src = src; el.pause(); el.load();
+    V.show = t => {                                   // put the frame at time t on screen
+      const now = performance.now();
+      if (V.seeking && now - V.seekAt > 400) V.seeking = false;
+      if (el.readyState >= 1 && !V.seeking && Math.abs(el.currentTime - t) > 1 / 50) {
+        V.seeking = true; V.seekAt = now;
+        try { el.currentTime = Math.max(0, Math.min(t, V.D - 0.04)); } catch (_) { V.seeking = false; }
+      }
+    };
+    return V;
+  }
+  const C = mk($('vc'), (phone ? 'campus_m.mp4' : 'campus.mp4') + '?v=2', 27.375);
+  const P = mk($('vp'), (phone ? 'orbit_m.mp4' : 'orbit.mp4') + '?v=2', 14.7);
+  const loopC = () => C.D * LOOP_FRAC;
+
+  const onReady = () => { if (C.el.readyState >= 1) load.classList.add('off'); };
+  C.el.addEventListener('loadedmetadata', onReady); onReady();
   setTimeout(() => load.classList.add('off'), 5000);
+  let primed = false;            // phones may not fetch video before a touch
+  const prime = () => { if (primed) return; primed = true;
+    for (const V of [C, P]) { const p = V.el.play(); if (p && p.then) p.then(() => V.el.pause()).catch(() => {}); } };
+  addEventListener('pointerdown', prime, { capture: true }); addEventListener('touchstart', prime, { capture: true, passive: true });
 
-  function nudge(dt) { target += dt; lastInput = performance.now(); hint.classList.add('off'); if (auto) setAuto(false); }
+  // ---------- state ----------
+  let mode = 'campus';           // campus | down | padel | up
+  let pos = 0, target = 0;       // seconds; unbounded while orbiting
+  let vel = 0, lastInput = 0, auto = false, dragging = false;
+  const cur = () => mode === 'padel' ? P : C;
+  const period = () => mode === 'padel' ? P.D : loopC();
+  const wrap = (t, L) => ((t % L) + L) % L;
+  const SEC_PER_PX = () => period() / Math.max(900, innerWidth * 1.6);
+  const interactive = () => mode === 'campus' || mode === 'padel';
 
-  // wheel: both sideways (trackpad / shift+wheel) and vertical wheels turn the view
+  function nudge(dt) { if (!interactive()) return; target += dt; lastInput = performance.now(); hint.classList.add('off'); if (auto) setAuto(false); }
   addEventListener('wheel', e => {
     e.preventDefault();
     const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const k = e.deltaMode === 1 ? 32 : 1;
-    nudge(dx * k * SEC_PER_PX());
+    nudge(dx * (e.deltaMode === 1 ? 32 : 1) * SEC_PER_PX());
   }, { passive: false });
-
-  // drag / swipe sideways (drag left = turn forward), fling on release
   let px = 0, pt = 0, pv = 0;
-  stage.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; pt = performance.now(); pv = 0; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointerdown', e => { if (!interactive()) return; dragging = true; px = e.clientX; pt = performance.now(); pv = 0; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', e => {
     if (!dragging) return;
     const now = performance.now(), dx = px - e.clientX;
@@ -128,40 +164,89 @@ html,body{margin:0;height:100%;background:#0b1220;color:var(--ink);font-family:v
   });
   const up = () => { if (!dragging) return; dragging = false; stage.classList.remove('drag'); vel = Math.max(-6, Math.min(6, pv)); };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-
-  // scrub bar
-  const seekBar = e => { const r = track.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    const cur = wrap(target); let d = f * D - cur; if (d > D / 2) d -= D; if (d < -D / 2) d += D; nudge(d); };
+  const seekBar = e => { const r = track.getBoundingClientRect(), L = period(); const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    let d = f * L - wrap(target, L); if (d > L / 2) d -= L; if (d < -L / 2) d += L; nudge(d); };
   let barDrag = false;
   track.addEventListener('pointerdown', e => { barDrag = true; track.setPointerCapture(e.pointerId); seekBar(e); });
   track.addEventListener('pointermove', e => { if (barDrag) seekBar(e); });
   track.addEventListener('pointerup', () => barDrag = false);
   addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') nudge(D / 36); else if (e.key === 'ArrowRight') nudge(-D / 36);
+    const L = period();
+    if (e.key === 'ArrowLeft') nudge(L / 36); else if (e.key === 'ArrowRight') nudge(-L / 36);
     else if (e.key === ' ') { e.preventDefault(); setAuto(!auto); }
   });
-
   function setAuto(on) { auto = on; autoBtn.setAttribute('aria-pressed', on); autoBtn.textContent = on ? '❚❚' : '▶'; if (on) hint.classList.add('off'); }
   autoBtn.addEventListener('click', () => setAuto(!auto));
 
-  let last = performance.now(), seeking = false, seekAt = 0;
-  v.addEventListener('seeked', () => { seeking = false; });
+  // ---------- transitions ----------
+  // down: keep turning forward to the loop point (faster if far), then fly the descent at real speed, then cross-fade into the padel orbit
+  // up:   turn the padel orbit back to its start, cross-fade to the end of the descent, fly it backwards, land on the campus loop point
+  let fly = null;
+  function setMode(m) {
+    mode = m; document.body.classList.toggle('auto', m === 'down' || m === 'up');
+    $('cardC').hidden = !(m === 'campus' || m === 'down');
+    $('cardP').hidden = !(m === 'padel' || m === 'up');
+    go.textContent = m === 'padel' || m === 'up' ? 'חזרה למבט על כל המתחם ↑' : 'כניסה לסיור במגרשי הפאדל ↓';
+    go.classList.toggle('ghost', m === 'padel' || m === 'up');
+  }
+  function swap(toPadel) { $('vp').classList.toggle('on', toPadel); $('vc').classList.toggle('on', !toPadel); }
+  go.addEventListener('click', () => {
+    setAuto(false); vel = 0;
+    if (mode === 'campus') {
+      // the loop point (end of the 360) is the same view as its start, so go whichever way is shorter
+      const L = loopC(), t = wrap(pos, L), fwd = L - t, d = fwd < 0.05 ? 0 : (fwd <= 0.5 * L ? fwd : -t);
+      fly = { stage: 'turn', from: t, to: t + d, k: 0, back: d < 0, dur: d === 0 ? 0.01 : Math.min(3.5, Math.max(0.9, Math.abs(d) * 0.3)) };   // at most half a turn, ≤ 3.5 s
+      setMode('down');
+    } else if (mode === 'padel') {
+      const L = P.D, t = wrap(pos, L); let d = -t; if (t > L / 2) d = L - t;        // shortest way back to frame 0
+      fly = { stage: 'pturn', from: t, to: t + d, k: 0, dur: Math.abs(d) < 0.05 ? 0.01 : Math.min(3.5, Math.max(0.9, Math.abs(d) * 0.45)) };   // shortest way to the padel start: at most half a turn
+      setMode('up');
+    }
+  });
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  const easeIn = k => k * k * (1.6 - 0.6 * k);      // start gently, end at full speed (matches the descent's start speed)
+
+  function stepFly(dt) {
+    const f = fly; f.k = Math.min(1, f.k + dt / f.dur);
+    if (f.stage === 'turn') {
+      const t = f.from + (f.to - f.from) * (f.dur < 0.05 ? 1 : (f.back ? ease(f.k) : easeIn(f.k))); C.show(wrap(Math.min(t, loopC()), C.D)); pos = t;
+      if (f.k >= 1) fly = { stage: 'desc', t: loopC() };
+    } else if (f.stage === 'desc') {
+      f.t += dt; C.show(f.t); pos = f.t;
+      if (f.t >= C.D - 0.06) { P.show(0); P.el.currentTime = 0; swap(true); pos = target = 0; fly = { stage: 'settle', w: 0.7 }; setMode('padel'); }
+    } else if (f.stage === 'settle') {
+      f.w -= dt; P.show(0); if (f.w <= 0) { fly = null; lastInput = performance.now(); }
+    } else if (f.stage === 'pturn') {
+      const t = f.from + (f.to - f.from) * ease(f.k); P.show(wrap(t, P.D)); pos = t;
+      if (f.k >= 1) { C.show(C.D - 0.06); swap(false); fly = { stage: 'asc', t: C.D - 0.06, wait: 0.7 }; }
+    } else if (f.stage === 'asc') {
+      if (f.wait > 0) { f.wait -= dt; return; }       // let the cross-fade land on the descent's last frame first
+      f.t -= dt; C.show(Math.max(f.t, loopC())); pos = f.t;
+      if (f.t <= loopC()) { pos = target = loopC(); fly = null; setMode('campus'); lastInput = performance.now(); }
+    }
+  }
+
+  // ---------- frame loop ----------
+  let last = performance.now();
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!dragging && Math.abs(vel) > 0.01) { target += vel * dt; vel *= Math.pow(0.04, dt); }
-    const idle = now - lastInput > 2500;
-    if (auto || (idle && !dragging && Math.abs(vel) < 0.01 && lastInput > 0)) target += dt * (auto ? 1 : 0.35);
-    pos += (target - pos) * (1 - Math.pow(0.0008, dt));
-    const t = wrap(pos);
-    if (seeking && now - seekAt > 400) seeking = false;
-    if (ready && !seeking && Math.abs(v.currentTime - t) > 1 / 50) { seeking = true; seekAt = now; try { v.currentTime = Math.min(t, D - 0.04); } catch (_) { seeking = false; } }
-    const f = t / D, deg = Math.round(f * 360) % 360;
+    if (fly) stepFly(dt);
+    else {
+      if (!dragging && Math.abs(vel) > 0.01) { target += vel * dt; vel *= Math.pow(0.04, dt); }
+      const idle = now - lastInput > 2500;
+      if (auto || (idle && !dragging && Math.abs(vel) < 0.01 && lastInput > 0)) target += dt * (auto ? 1 : 0.35);
+      pos += (target - pos) * (1 - Math.pow(0.0008, dt));
+      cur().show(wrap(pos, period()));
+    }
+    const L = mode === 'padel' || mode === 'up' ? P.D : loopC();
+    const f = Math.min(1, wrap(pos, L) / L), deg = Math.round(f * 360) % 360;
     fill.style.width = (f * 100) + '%'; knob.style.left = (f * 100) + '%';
     degEl.textContent = deg + '°'; track.setAttribute('aria-valuenow', deg);
     requestAnimationFrame(tick);
   }
+  setMode('campus');
   requestAnimationFrame(tick);
-  setTimeout(() => { if (!lastInput && !auto) setAuto(true); }, 6000);   // nobody touched it: start a slow turn
+  setTimeout(() => { if (!lastInput && !auto && mode === 'campus') setAuto(true); }, 6000);
 })();
 </script>
 </body>
